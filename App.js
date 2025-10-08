@@ -16,7 +16,7 @@ export default function App(){
   return(
     <SafeAreaProvider>
       <NavigationContainer>
-        <Stack.Navigator initialRouteName="WelcomePage">
+        <Stack.Navigator initialRouteName="Login">
           <Stack.Screen name="Board" component={Board} options={{headerShown:false}}/>
           <Stack.Screen name="HomePage" component={HomePage} options={{headerShown:false}}/>
           <Stack.Screen name="Login" component={Login} options={{headerShown:false}}/>

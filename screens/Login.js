@@ -2,15 +2,30 @@ import { StyleSheet, Text, View, TouchableOpacity, Dimensions, StatusBar, TextIn
 import React, { useState } from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Ellipse } from 'react-native-svg';
+import AsyncStorage from '@react-native-async-storage/async-storage'
+
 
 const { width } = Dimensions.get("window");
 
-export default function Login() {
+export default function Login({navigation}) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [email, setEmail] = useState("");
 
-  const handleLogin = () => {
-    console.log('Login pressed');
+  const handleLogin = async () => {
+    try {
+      const username = await AsyncStorage.getItem('user');
+      const email = await AsyncStorage.getItem('email');
+      const userExists = existingUsers.find(
+        user=>user.username===username||user.email===email
+      );
+      if (userExists){
+        <TouchableOpacity onPress={()=>navigation.navigate('HomePage')}/>
+      }
+    }catch(e){
+      Alert.alert('User/Email or Password not Match')
+        return;
+    }
   };
 
   return (
@@ -21,8 +36,8 @@ export default function Login() {
         <Text style={styles.topText}>Login</Text>
         
         <View style={styles.inputContainer}>
-          <TextInput style={styles.input} placeholder="Letran Email or Username" value={username}
-            onChangeText={setUsername} placeholderTextColor="#000"/>
+          <TextInput style={styles.input} placeholder="Letran Email or Username" value={username || email}
+            onChangeText={setUsername || setEmail} placeholderTextColor="#000"/>
           {username.length > 0 && (
             <TouchableOpacity style={styles.clearButton} onPress={() => setUsername("")}>
               <Text style={styles.clearButtonText}>✖</Text>

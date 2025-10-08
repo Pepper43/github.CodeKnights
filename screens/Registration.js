@@ -68,7 +68,7 @@ export default function Registration() {
       existingUsers.push(newUser);
       await AsyncStorage.setItem('users',JSON.stringify(existingUsers));
       Alert.alert(
-        'Registration successfull',
+        'Registration successful',
         'You can now login using your credentials. Enjoy',
         [
           {
